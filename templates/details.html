@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+
+{{ template "header" . }}
+
+
+    <main class="container">
+        <div class="artist-header">
+            <img src="{{ .Artist.Image }}" alt="{{ .Artist.Name }}" class="artist-image">
+            <div class="artist-info">
+            <h1 class="card-title">{{ .Artist.Name }} </h1>
+            <!-- <p class="meta">Creation: {{ .Artist.Creation }}</p>
+                <p class="meta">First album: {{ .Artist.FirstAlbum }}</p>
+                {{ if .FirstConcert }}
+                <p class="meta">First concert: {{ .FirstConcert }}</p>
+                {{ else }}
+                    <p class="meta">No concert data available.</p>
+                {{ end }}
+
+                {{ if .LastConcert }}
+                <p class="meta">Last concert: {{ .LastConcert }}</p>
+                {{ else }}
+                    <p class="meta">No concert data available.</p>
+                    {{ end }} -->
+            <h2>Members:</h2>
+            <ul class="list">
+                {{ range .Artist.Members }}
+                <li class="list-group-item"><a href="https://www.google.com/search?q={{.}}&newwindow=1" target="_blank">{{.}}</a></li>
+                {{ end }}
+           
+            </div>
+        </div>
+
+        <section 
+        class="meta">Creation: {{ .Artist.Creation }}</p>
+                <p class="meta">First album: {{ .Artist.FirstAlbum }}</p>
+                {{ if .FirstConcert }}
+                <p class="meta">First concert: {{ .FirstConcert }}</p>
+                {{ else }}
+                    <p class="meta">No concert data available.</p>
+                {{ end }}
+
+                {{ if .LastConcert }}
+                <p class="meta">Last concert: {{ .LastConcert }}</p>
+                {{ else }}
+                    <p class="meta">No concert data available.</p>
+                    {{ end }}
+            <!-- <p class="meta">Creation Date: {{ .Artist.Creation }}</p>
+            <p class="meta">First album: {{ .Artist.FirstAlbum }}</p>
+            <p class="meta">First concert: {{ .FirstConcert }}</p>
+            <p class="meta">Last concert: {{ .LastConcert }}</p> -->
+        </section>  
+
+        <section class="concerts-section">
+            <h3>Concerts dates and locations</h3>
+            <div class="concert-locations">
+                {{ range $location, $dates := .Relation.DatesLocations }}
+                <div class="location">
+                    <h4>{{ $location }}</h4>
+                    <ul class="dates-list">
+                        {{ range $dates }}
+                        <li>{{ . }}</li>
+                        {{ end }}
+                    </ul>
+                </div>
+                {{ end }}
+            </div>
+        </section>
+    </main>
+
+    <div class="navigation">
+        <a href="/" class="btn btn-back">Go Back</a>
+    </div>
+
+    {{ template "footer" . }} 
+    

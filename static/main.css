@@ -1,0 +1,164 @@
+/* dark by default */
+body {
+    background: black;
+    color: white;
+}
+
+@media (prefers-color-scheme: dark) {
+    /* Base styles */
+    body {
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Artist header */
+.artist-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 40px;
+    gap: 30px;
+}
+
+.artist-info h1 {
+    margin: 0;
+    font-size: 2.5rem;
+}
+
+.meta {
+    color: #aaa;
+    margin: 5px 0;
+   
+}
+
+.navigation {
+    text-align: center;
+    margin: 2rem 0;
+}
+
+.btn-back {
+    background-color: #f7f7f8;
+    color: rgb(0, 0, 0);
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn-back:hover {
+    background-color: #222;
+}
+
+.members-list li {
+    background: #222;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.bg-primary {
+    --bs-bg-opacity: 1;
+    background-color: #212529c4 !important;
+}
+
+.navbar {
+    --bs-navbar-padding-x: 0;
+    --bs-navbar-padding-y: 0rem;
+}
+
+.btn-primary {
+    --bs-btn-color: #fff;
+    --bs-btn-bg: #000;
+    --bs-btn-border-color: #212529c4;
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: #212529c4;
+    --bs-btn-hover-border-color: #212529c4;
+    --bs-btn-focus-shadow-rgb: 49, 132, 253;
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: #212529c4;
+    --bs-btn-active-border-color: #212529c4;
+    --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --bs-btn-disabled-color: #fff;
+    --bs-btn-disabled-bg: #212529c4;
+    --bs-btn-disabled-border-color: #212529c4;
+}
+
+.btn-primary {
+    margin-left: 15px;
+    margin-right: 15px;
+    margin-bottom: 10px;
+}
+
+.card {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-title {
+    margin-bottom: 15px;
+    margin-left: 20px;
+}
+
+.card-text {
+    margin-bottom: 5px;
+    margin-left: 20px;
+}
+
+/* Concerts section */
+.concerts-section h2 {
+    margin-bottom: 20px;
+}
+
+.concert-locations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.location {
+    background: #222;
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.location h3 {
+    margin-top: 0;
+    color: #afa9a9;
+    font-size: 24px;
+}
+
+.dates-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: #afa9a9;
+}
+
+.dates-list li {
+    padding: 5px 0;
+    border-bottom: 1px solid #444;
+}
+
+.dates-list li:last-child {
+    border-bottom: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .artist-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .artist-image {
+        width: 150px;
+        height: 150px;
+    }
+}
