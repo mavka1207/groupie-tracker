@@ -1,16 +1,15 @@
 package main
 
 import (
+	"strings"
 	"encoding/json"
 	"fmt"
 	"html/template"
 	"log"
 	"net/http"
 	"sort"
-	"strings"
-	"time"
+	"time" 
 )
-
 
 // Handler for unknown routes
 func defaultHandler(w http.ResponseWriter) {
@@ -49,6 +48,7 @@ type Details struct {
 	Locations    Location
 	FirstConcert string
 	LastConcert  string
+	SearchQuery  string // Added SearchQuery field
 }
 type Artist struct {
 	ID         int      `json:"id"`
@@ -57,7 +57,7 @@ type Artist struct {
 	Members    []string `json:"members"`
 	Creation   int      `json:"creationDate"`
 	FirstAlbum string   `json:"firstAlbum"`
-	}
+}
 
 const (
 	ArtistURL   = "https://groupietrackers.herokuapp.com/api/artists"
@@ -82,6 +82,9 @@ func FetchGroups() ([]Group, error) {
 		return nil, fmt.Errorf("error decoding response: %v", err)
 	}
 
+	// Log the fetched groups
+	log.Printf("Fetched groups: %+v", groups)
+
 	return groups, nil
 }
 
@@ -93,6 +96,14 @@ func generatehomeHandler(w http.ResponseWriter) {
 		return
 	}
 
+	data := struct {
+		Groups      []Group
+		SearchQuery string
+	}{
+		Groups:      groups,
+		SearchQuery: "", // Set to an empty string for the home page
+	}
+
 	tmpl, err := template.ParseFiles("templates/index.html", "templates/header.html", "templates/footer.html")
 	if err != nil {
 		log.Printf("Error parsing templates: %v", err)
@@ -101,7 +112,7 @@ func generatehomeHandler(w http.ResponseWriter) {
 	}
 
 	w.WriteHeader(http.StatusOK)
-	if err := tmpl.Execute(w, groups); err != nil {
+	if err := tmpl.Execute(w, data); err != nil {
 		log.Printf("Error executing template: %v", err)
 	}
 }
@@ -134,6 +145,9 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Log the fetched artist details
+	log.Printf("Fetched artist details: %+v", artist)
+
 	// Fetch relations
 	relationsURL := fmt.Sprintf("%s/%s", RelationURL, idParam)
 	relationsResp, err := http.Get(relationsURL)
@@ -153,6 +167,9 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Error 500: Error decoding relations data", http.StatusInternalServerError)
 		return
 	}
+
+	// Log the fetched relations
+	log.Printf("Fetched relations: %+v", relation)
 
 	// Fetch locations
 	locationsURL := fmt.Sprintf("%s/%s", LocationURL, idParam)
@@ -174,6 +191,9 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Log the fetched locations
+	log.Printf("Fetched locations: %+v", location)
+
 	// Fetch dates
 	datesURL := fmt.Sprintf("%s/%s", DateURL, idParam)
 	datesResp, err := http.Get(datesURL)
@@ -194,19 +214,24 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	// Log the fetched dates
+	log.Printf("Fetched dates: %+v", dates)
+
 	// Find first and last concert dates
 	firstConcert, lastConcert, err := findFirstAndLastConcert(dates.Dates)
 	if err != nil {
 		http.Error(w, fmt.Sprintf("Error 500: %v", err), http.StatusInternalServerError)
 		return
 	}
-	// Combine data
+
+	// Combine data and render the details template
 	data := Details{
 		Artist:       artist,
 		Relation:     relation,
 		Locations:    location,
 		FirstConcert: firstConcert,
 		LastConcert:  lastConcert,
+		SearchQuery:  r.URL.Query().Get("q"), // Include the search query
 	}
 
 	tmpl, err := template.ParseFiles("templates/details.html", "templates/header.html", "templates/footer.html")
@@ -221,6 +246,60 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func searchHandler(w http.ResponseWriter, r *http.Request) {
+	// Extract the search query from the URL
+	query := r.URL.Query().Get("q")
+	query = strings.ToLower(query) // Make the search case-insensitive
+
+	// Fetch the list of groups (artists)
+	groups, err := FetchGroups()
+	if err != nil {
+		http.Error(w, "Error fetching artists", http.StatusInternalServerError)
+		return
+	}
+
+	// Filter artists based on the search query
+	var results []Group
+	for _, artist := range groups {
+		if strings.Contains(strings.ToLower(artist.Name), query) {
+			results = append(results, artist)
+		}
+	}
+	if len(results) == 0 {
+		log.Printf("No artists found for query: %s", query)
+	 
+}
+	// Render the search results template
+	data := struct {
+		Groups      []Group
+		SearchQuery string
+	}{
+		Groups:      results,
+		SearchQuery: query,
+	}
+	// err = templates.ExecuteTemplate(w, "search.html", data)
+	// if err != nil {
+	// 	log.Printf("Error executing search template: %v", err)
+	// 	http.Error(w, "Error rendering search results", http.StatusInternalServerError)
+	// }
+	// if len(results) == 0 {
+	// 	log.Printf("No artists found for query: %s", query)
+	// }
+	// Pass the template name and data to Execute
+	tmpl, err := template.ParseFiles("templates/search.html", "templates/header.html", "templates/footer.html")
+	if err != nil {
+		log.Printf("Error parsing templates: %v", err)
+		http.Error(w, "Error 404: Template not found", http.StatusNotFound)
+		return
+	}
+
+	w.WriteHeader(http.StatusOK)
+	if err := tmpl.Execute(w, data); err != nil {
+		log.Printf("Error executing template: %v", err)
+		http.Error(w, "Error rendering search results", http.StatusInternalServerError)
+	}
+	
+}
 func findFirstAndLastConcert(dates []string) (string, string, error) {
 	// Parse dates into time.Time format
 	var parsedDates []time.Time
@@ -247,54 +326,46 @@ func findFirstAndLastConcert(dates []string) (string, string, error) {
 	return first, last, nil
 }
 
-func searchHandler(w http.ResponseWriter, r *http.Request) {
-	// Extract the search query from the URL
-	query := r.URL.Query().Get("q")
-	query = strings.ToLower(query) // Make the search case-insensitive
-
-	// Filter artists based on the search query
-	var results []Artist
-	for _, artist := range artists {
-		if strings.Contains(strings.ToLower(artist.Name), query) {
-			results = append(results, artist)
-		}
-	}
-
-	// Prepare data to pass to the template
-	data := struct {
-		Results     []Artist
-		SearchQuery string
-	}{
-		Results:     results,
-		SearchQuery: query,
-	}
-
-	// Render the search results template
-	err := templates.ExecuteTemplate(w, "search.html", data)
-	if err != nil {
-		http.Error(w, err.Error(), http.StatusInternalServerError)
-	}
-}
-
+// var templates *template.Template
 
 func main() {
-	http.HandleFunc("/search", searchHandler)
-	http.Handle("/static/", http.FileServer(http.Dir(".")))
+	// // Parse templates
+	// var err error
+	// templates, err = template.ParseFiles("templates/index.html", "templates/header.html", "templates/footer.html", "templates/details.html", "templates/search.html")
+	// if err != nil {
+	// 	log.Fatalf("Error parsing templates: %v", err)
+	// }
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/" {
-			if r.URL.Query().Get("id") == "" {
-				generatehomeHandler(w)
-			} else {
-				generateDetailsHandler(w, r)
-			}
+			generatehomeHandler(w)
+		} else if strings.HasPrefix(r.URL.Path, "/details") {
+			generateDetailsHandler(w, r)
 		} else {
 			defaultHandler(w)
 		}
 	})
-
-	// Start the HTTP server on port 8080
-	fmt.Println("Server is running on http://localhost:8080")
-	if err := http.ListenAndServe(":8080", nil); err != nil {
-		log.Fatal("Error starting server:", err)
-	}
-}
+					// Register route handlers
+					// http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+					// 	if r.URL.Path == "/" {
+					// 		if r.URL.Query().Get("id") == "" {
+					// 			generatehomeHandler(w)
+					// 		} else {
+					// 			generateDetailsHandler(w, r)
+					// 		}
+					// 	} else {
+					// 		defaultHandler(w)
+					// 	}
+					// })
+				
+					// Register the /search route
+					http.HandleFunc("/search", searchHandler)
+				
+					// Serve static files (CSS, JS, images, etc.)
+					http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+				
+					// Start the server
+					fmt.Println("Server is running on http://localhost:8080")
+					if err := http.ListenAndServe(":8080", nil); err != nil {
+						log.Fatal("Error starting server:", err)
+					}
+				}

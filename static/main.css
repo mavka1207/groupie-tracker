@@ -14,6 +14,14 @@ body {
     }
 }
 
+.artist-thumbnail {
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+}
+
+
+
 .container {
     max-width: 1200px;
     margin: 0 auto;
@@ -31,6 +39,10 @@ body {
 .artist-info h1 {
     margin: 0;
     font-size: 2.5rem;
+    text-shadow: 0 0 10px rgb(249, 252, 252),
+    0 0 20px rgb(249, 252, 252),
+    0 0 40px rgb(249, 252, 252),
+    0 0 80px rgb(249, 252, 252);
 }
 
 .meta {
@@ -57,12 +69,7 @@ body {
     background-color: #222;
 }
 
-.members-list li {
-    background: #222;
-    padding: 15px;
-    border-radius: 5px;
-    text-align: center;
-}
+
 
 .bg-primary {
     --bs-bg-opacity: 1;
@@ -98,8 +105,18 @@ body {
 }
 
 .card {
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); 
+    /* box-shadow: 0 0 10px rgb(240, 10, 229),
+    0 0 2px rgb(240, 10, 229),
+    0 0 5px rgb(240, 10, 229),
+    0 0 15px rgb(240, 10, 229); */
 }
+.card:hover {
+    transform: scale(1.05);
+    transition: transform 0.2s ease-in-out;
+  
+    }
+
 
 .card-title {
     margin-bottom: 15px;
@@ -114,6 +131,7 @@ body {
 /* Concerts section */
 .concerts-section h2 {
     margin-bottom: 20px;
+   
 }
 
 .concert-locations {
@@ -132,6 +150,7 @@ body {
     margin-top: 0;
     color: #afa9a9;
     font-size: 24px;
+   
 }
 
 .dates-list {
@@ -139,15 +158,21 @@ body {
     padding: 0;
     margin: 0;
     color: #afa9a9;
+    
 }
 
 .dates-list li {
     padding: 5px 0;
     border-bottom: 1px solid #444;
+   
 }
 
 .dates-list li:last-child {
     border-bottom: none;
+}
+
+ol, ul {
+    padding-left: 1px;
 }
 
 /* Responsive adjustments */
@@ -161,4 +186,72 @@ body {
         width: 150px;
         height: 150px;
     }
+
+   
+}
+
+/* Members-section */
+@media (min-width: 1200px) {
+    .h3, h3 {
+        font-size: 2rem;
+    }
+}
+
+.members-list li {
+    background: #222;
+    padding: 15px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+    margin-top: 30px;
+    margin-bottom: .5rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--bs-heading-color);
+  
+}
+
+.list-group-item {
+    position: relative;
+    display: block;
+    padding: var(--bs-list-group-item-padding-y) var(--bs-list-group-item-padding-x);
+    padding: var(--bs-list-group-item-padding-y) var(--bs-list-group-item-padding-x);
+   
+    color: var(--bs-list-group-color);
+    text-decoration: none;
+    background: #222;
+    border-radius: 5px;
+    border-radius: 5px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+    border: #222;
+    
+    }
+   
+.list-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    row-gap: 20px;
+    column-gap: 20px;
+        /* flex-direction: column;
+        padding-left: 0;
+        margin-bottom: 0;
+        border-radius: var(--bs-list-group-border-radius);
+        border-top-left-radius: ;
+        border-top-right-radius: ;
+        border-bottom-right-radius: ;
+        border-bottom-left-radius: ; */
+    }
+
+
+
+a {
+    color: #afa9a9;
+    text-decoration: underline;
+    
 }

@@ -1,24 +1,23 @@
 <!DOCTYPE html>
 
-    {{ template "header" . }}
+{{ template "header" . }}
 
-    <main class="container">
-        <div class="row g-4">
-            {{ range . }}
-            <div class="col-12 col-sm-6 col-md-4 col-lg-3">
-                <div class="card h-100">
-                    <img src="{{.Image}}" alt="{{.Name}}" class="card-img-top">
-                    <div class="card-body"></div>
-                    <h2 class="card-title">{{.Name}}</h2>
-                    <p class="card-text"><strong>Creation year: </strong>{{.Creation}}</p>
-                    <p class="card-text"><strong>Members: </strong>{{len .Members}}</p>
-                    <p class="card-text"><strong>First Album: </strong>{{.FirstAlbum}}</p>
-                    <a href="/?id={{ .ID }}" class="btn btn-primary mt-auto">Details</a>
-                </div>
+<main class="container">
+    <div class="row g-4">
+        {{ range .Groups }}
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100">
+                <img src="{{.Image}}" alt="{{.Name}}" class="card-img-top">
+                <div class="card-body"></div>
+                <h2 class="card-title">{{.Name}}</h2>
+                <p class="card-text"><strong>Creation year: </strong>{{.Creation}}</p>
+                <p class="card-text"><strong>Members: </strong>{{len .Members}}</p>
+                <p class="card-text"><strong>First Album: </strong>{{.FirstAlbum}}</p>
+                <a href="/?id={{ .ID }}" class="btn btn-primary mt-auto">Details</a>
             </div>
-            {{ end }}
         </div>
-    </main>
+        {{ end }}
+    </div>
+</main>
 
-    {{ template "footer" . }}
-
+{{ template "footer" . }}
