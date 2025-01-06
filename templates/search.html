@@ -1,4 +1,4 @@
-{{ define "header"}}
+{{ template "header" . }}
 
 <form action="/search" method="get" class="d-flex">
     <input
@@ -13,9 +13,7 @@
 </button>
 </form>
 
-{{ end }}
 
-{{ define "content" }}
 <h2>Search Results</h2>
 {{ if .Groups }}
     <ul>
@@ -31,4 +29,6 @@
 {{ else }}
     <p>No results found.</p>
 {{ end }}
-{{ end }}
+
+
+{{ template "footer" . }}

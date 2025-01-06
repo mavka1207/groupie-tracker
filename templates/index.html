@@ -13,7 +13,7 @@
                 <p class="card-text"><strong>Creation year: </strong>{{.Creation}}</p>
                 <p class="card-text"><strong>Members: </strong>{{len .Members}}</p>
                 <p class="card-text"><strong>First Album: </strong>{{.FirstAlbum}}</p>
-                <a href="/?id={{ .ID }}" class="btn btn-primary mt-auto">Details</a>
+                <a href="/details?id={{ .ID }}" class="btn btn-primary mt-auto">Details</a>
             </div>
         </div>
         {{ end }}

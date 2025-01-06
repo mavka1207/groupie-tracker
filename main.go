@@ -1,14 +1,14 @@
 package main
 
 import (
-	"strings"
 	"encoding/json"
 	"fmt"
 	"html/template"
 	"log"
 	"net/http"
 	"sort"
-	"time" 
+	"strings"
+	"time"
 )
 
 // Handler for unknown routes
@@ -83,7 +83,7 @@ func FetchGroups() ([]Group, error) {
 	}
 
 	// Log the fetched groups
-	log.Printf("Fetched groups: %+v", groups)
+	//	log.Printf("Fetched groups: %+v", groups)
 
 	return groups, nil
 }
@@ -146,7 +146,7 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Log the fetched artist details
-	log.Printf("Fetched artist details: %+v", artist)
+	//	log.Printf("Fetched artist details: %+v", artist)
 
 	// Fetch relations
 	relationsURL := fmt.Sprintf("%s/%s", RelationURL, idParam)
@@ -169,7 +169,7 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Log the fetched relations
-	log.Printf("Fetched relations: %+v", relation)
+	//	log.Printf("Fetched relations: %+v", relation)
 
 	// Fetch locations
 	locationsURL := fmt.Sprintf("%s/%s", LocationURL, idParam)
@@ -192,7 +192,7 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Log the fetched locations
-	log.Printf("Fetched locations: %+v", location)
+	//	log.Printf("Fetched locations: %+v", location)
 
 	// Fetch dates
 	datesURL := fmt.Sprintf("%s/%s", DateURL, idParam)
@@ -267,8 +267,8 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 	}
 	if len(results) == 0 {
 		log.Printf("No artists found for query: %s", query)
-	 
-}
+
+	}
 	// Render the search results template
 	data := struct {
 		Groups      []Group
@@ -298,7 +298,7 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 		log.Printf("Error executing template: %v", err)
 		http.Error(w, "Error rendering search results", http.StatusInternalServerError)
 	}
-	
+
 }
 func findFirstAndLastConcert(dates []string) (string, string, error) {
 	// Parse dates into time.Time format
@@ -336,36 +336,41 @@ func main() {
 	// 	log.Fatalf("Error parsing templates: %v", err)
 	// }
 	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if r.URL.Path == "/" {
-			generatehomeHandler(w)
-		} else if strings.HasPrefix(r.URL.Path, "/details") {
+
+		if strings.HasPrefix(r.URL.Path, "/details") {
+			// fmt.Println("!!!!!!!!!! DEAILS !!!!!!!!!!")
 			generateDetailsHandler(w, r)
+		} else if strings.HasPrefix(r.URL.Path, "/search") {
+			searchHandler(w, r)
+		} else if r.URL.Path == "/" {
+			// fmt.Println("!!!!!!!!!! HOME !!!!!!!!!!")
+			generatehomeHandler(w)
 		} else {
 			defaultHandler(w)
 		}
 	})
-					// Register route handlers
-					// http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-					// 	if r.URL.Path == "/" {
-					// 		if r.URL.Query().Get("id") == "" {
-					// 			generatehomeHandler(w)
-					// 		} else {
-					// 			generateDetailsHandler(w, r)
-					// 		}
-					// 	} else {
-					// 		defaultHandler(w)
-					// 	}
-					// })
-				
-					// Register the /search route
-					http.HandleFunc("/search", searchHandler)
-				
-					// Serve static files (CSS, JS, images, etc.)
-					http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
-				
-					// Start the server
-					fmt.Println("Server is running on http://localhost:8080")
-					if err := http.ListenAndServe(":8080", nil); err != nil {
-						log.Fatal("Error starting server:", err)
-					}
-				}
+	// Register route handlers
+	// http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+	// 	if r.URL.Path == "/" {
+	// 		if r.URL.Query().Get("id") == "" {
+	// 			generatehomeHandler(w)
+	// 		} else {
+	// 			generateDetailsHandler(w, r)
+	// 		}
+	// 	} else {
+	// 		defaultHandler(w)
+	// 	}
+	// })
+
+	// Register the /search route
+	// http.HandleFunc("/search", searchHandler)
+
+	// Serve static files (CSS, JS, images, etc.)
+	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
+
+	// Start the server
+	fmt.Println("Server is running on http://localhost:8080")
+	if err := http.ListenAndServe(":8080", nil); err != nil {
+		log.Fatal("Error starting server:", err)
+	}
+}
