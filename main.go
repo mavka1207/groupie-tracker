@@ -13,8 +13,16 @@ import (
 
 // Handler for unknown routes
 func defaultHandler(w http.ResponseWriter) {
-	log.Println("Error 404: URL not found")
-	http.Error(w, "Error 404: URL not found", http.StatusNotFound)
+
+    tmpl, err := template.ParseFiles("templates/error.html", "templates/header.html", "templates/footer.html")
+    if err != nil {
+        http.Error(w, "Error 500: Error loading error page", http.StatusInternalServerError)
+        return
+    }
+
+    if err := tmpl.Execute(w, nil); err != nil {
+        log.Printf("Error rendering 404 template: %v", err)
+    }
 }
 
 type Group struct {

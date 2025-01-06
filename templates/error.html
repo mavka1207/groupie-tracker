@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+
+{{ template "header" . }}
+
+<html lang="et">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found</title>
+    <link rel="stylesheet" href="/static/main.css">
+</head>
+<body class="error-page">
+    <div class="container text-center mt-5">
+        <h1 class="display-1">404</h1>
+        <p class="lead">The page you requested is not found</p>
+        <a href="/" class="btn btn-primary">Go Back</a>
+    </div>
+</body>
+</html>
+
+{{ template "footer" . }}
