@@ -14,14 +14,12 @@
             {{ else }}
                 <p class="meta">No concert data available.</p>
             {{ end }}
-
             {{ if .LastConcert }}
                 <p class="meta">Last concert: {{ .LastConcert }}</p>
             {{ else }}
                 <p class="meta">No concert data available.</p>
             {{ end }}
         </div>
-
     </div>
 <section class="members-section">
             <h2>Members:</h2>
@@ -31,10 +29,7 @@
                 {{ end }}
             </ul>
             </section>
-        
-
-
-    <section class="concerts-section">
+            <section class="concerts-section">
         <h3>Concerts dates and locations:</h3>
         <div class="concert-locations">
             {{ range $location, $dates := .Relation.DatesLocations }}
@@ -50,7 +45,6 @@
         </div>
     </section>
 </main>
-
 <div class="navigation">
     <a href="/" class="btn btn-back">Go Back</a>
 </div>

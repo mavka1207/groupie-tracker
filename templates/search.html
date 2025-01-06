@@ -1,34 +1,25 @@
 {{ template "header" . }}
 
-<form action="/search" method="get" class="d-flex">
-    <input
-      class="form-control me-2"
-      type="text"
-      name="q"
-      placeholder="Search for an artist"
-      value="{{.SearchQuery}}"
-    />
-<button class="btn btn-outline-light" type="submit">
-    Search <i class="bi bi-search"></i>
-</button>
-</form>
-
-
-<h2>Search Results</h2>
+<h2>Results</h2>
 {{ if .Groups }}
-    <ul>
+    <div class="row">
     {{ range .Groups }}
-        <li>
-            <a href="/?id={{ .ID }}">{{ .Name }}</a>
- 
-            <img src="{{ .Image }}" alt="{{ .Name }}" class="artist-thumbnail">
-
-        </li>
+        <div class="col-md-4">
+            <div class="card" style="width: 18rem;">
+              <img src="{{ .Image }}" class="card-img-top" alt="{{ .Name }}">
+              <div class="card-body">
+                <h2 class="card-title">{{.Name}}</h2>
+                <p class="card-text"><strong>Creation year: </strong>{{.Creation}}</p>
+                <p class="card-text"><strong>Members: </strong>{{len .Members}}</p>
+                <p class="card-text"><strong>First Album: </strong>{{.FirstAlbum}}</p>
+                <a href="/?id={{ .ID }}" class="btn btn-primary">Details</a>
+              </div>
+            </div>
+        </div>
     {{ end }}
-    </ul>
+    </div>
 {{ else }}
     <p>No results found.</p>
 {{ end }}
-
 
 {{ template "footer" . }}

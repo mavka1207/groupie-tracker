@@ -11,8 +11,7 @@
       <a href="/" class="navbar-brand d-flex align-items-center">
         <strong class="ml-2" style="margin-left: 0px;">Groupie tracker</strong>
       </a>
-     
-     <form action="/search" method="get" class="d-flex">
+      <form action="/search" method="get" class="d-flex">
       <input 
       class="form-control me-2" 
       type="text"
@@ -20,7 +19,7 @@
       placeholder="Search for an artist" 
       value="{{.SearchQuery}}">
       <button class="btn btn-outline-light" type="submit">
-      <i class="bi bi-search"></i>
+      <i class="bi bi-search"></i> Search
       </button>
       </form> 
     </div>
@@ -28,5 +27,4 @@
 </head>
 <body class="d-flex flex-column" style="min-height: 100vh">
    
-
-  {{end}}
+{{end}}
