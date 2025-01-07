@@ -1,25 +1,32 @@
+<!DOCTYPE html>
+
 {{ template "header" . }}
 
-<h2>Results</h2>
+<main class="container">
+<div class="row g-4">
+<h2 class="mt-4">Results</h2>
 {{ if .Groups }}
-    <div class="row">
+    <!-- <div class="row"> -->
     {{ range .Groups }}
-        <div class="col-md-4">
-            <div class="card" style="width: 18rem;">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+            <div class="card h-100">
               <img src="{{ .Image }}" class="card-img-top" alt="{{ .Name }}">
-              <div class="card-body">
+              <div class="card-body"></div>
                 <h2 class="card-title">{{.Name}}</h2>
                 <p class="card-text"><strong>Creation year: </strong>{{.Creation}}</p>
                 <p class="card-text"><strong>Members: </strong>{{len .Members}}</p>
                 <p class="card-text"><strong>First Album: </strong>{{.FirstAlbum}}</p>
-                <a href="/?id={{ .ID }}" class="btn btn-primary">Details</a>
+                <a href="/details?id={{ .ID }}" class="btn btn-primary mt-auto">Details</a>
               </div>
             </div>
-        </div>
-    {{ end }}
+           {{ end }}
+           {{ else }}
+           <p>No results found.</p>
+           {{ end }}
     </div>
-{{ else }}
-    <p>No results found.</p>
-{{ end }}
+</main>
+<div class="navigation">
+  <a href="/" class="btn btn-back">Go Back</a>
+</div>     
 
 {{ template "footer" . }}
