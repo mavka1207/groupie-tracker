@@ -42,6 +42,7 @@ type Location struct {
 	ID        int      `json:"id"`
 	Locations []string `json:"locations"`
 	Dates     string   `json:"dates"`
+	
 }
 
 type Dates struct {
@@ -52,20 +53,22 @@ type Dates struct {
 type Details struct {
 	Artist       Group
 	Relation     Relation
-	Locations    Location
+	Locations    []string
 	FirstConcert string
 	LastConcert  string
 	SearchQuery  string // Added SearchQuery field
+	NumCountries string
+	
 }
 
-type Artist struct {
-	ID         int      `json:"id"`
-	Name       string   `json:"name"`
-	Image      string   `json:"image"`
-	Members    []string `json:"members"`
-	Creation   int      `json:"creationDate"`
-	FirstAlbum string   `json:"firstAlbum"`
-}
+// type Artist struct {
+// 	ID         int      `json:"id"`
+// 	Name       string   `json:"name"`
+// 	Image      string   `json:"image"`
+// 	Members    []string `json:"members"`
+// 	Creation   int      `json:"creationDate"`
+// 	FirstAlbum string   `json:"firstAlbum"`
+// }
 
 const (
 	ArtistURL   = "https://groupietrackers.herokuapp.com/api/artists"
@@ -197,14 +200,20 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, fmt.Sprintf("Error 500: %v", err), http.StatusInternalServerError)
 		return
 	}
+	amountCountries, err := findAmountCountries(location.Locations)
+	if err != nil {
+		http.Error(w, fmt.Sprintf("Error 500: %v", err), http.StatusInternalServerError)
+		return
+	}
 	// Combine data and render the details template
 	data := Details{
 		Artist:       artist,
 		Relation:     relation,
-		Locations:    location,
+		Locations:    location.Locations,
 		FirstConcert: firstConcert,
 		LastConcert:  lastConcert,
 		SearchQuery:  r.URL.Query().Get("q"), // Include the search query
+		NumCountries: amountCountries,
 	}
 	tmpl, err := template.ParseFiles("templates/details.html", "templates/header.html", "templates/footer.html")
 	if err != nil {
@@ -215,6 +224,29 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	if err := tmpl.Execute(w, data); err != nil {
 		log.Printf("Error executing template: %v", err)
 	}
+}
+
+func findAmountCountries(locations []string) (string, error) {
+	// Parse dates into time.Time format
+	var countries []string
+	match := false
+	for _, location := range locations {
+		match = false
+		parts := strings.Split(location, "-")
+		if len(parts) != 2 {
+			return "", fmt.Errorf("invalid location format")
+		}
+		ctry := parts[1]
+		for _, country := range countries {
+			if ctry == country {
+				match = true
+			}
+		}
+		if !match {
+			countries = append(countries, ctry)
+		}
+	}
+	return fmt.Sprintf("%d", len(countries)), nil
 }
 
 func searchHandler(w http.ResponseWriter, r *http.Request) {

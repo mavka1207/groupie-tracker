@@ -8,6 +8,8 @@
         <div class="artist-info">
             <h1 class="card-title">{{ .Artist.Name }} </h1>
             <p class="meta">Creation: {{ .Artist.Creation }}</p>
+            
+            
             <p class="meta">First album: {{ .Artist.FirstAlbum }}</p>
             {{ if .FirstConcert }}
                 <p class="meta">First concert: {{ .FirstConcert }}</p>
@@ -19,6 +21,7 @@
             {{ else }}
                 <p class="meta">No concert data available.</p>
             {{ end }}
+            <p class="meta">Countries: {{ .NumCountries }}</p>
         </div>
     </div>
 <section class="members-section">
