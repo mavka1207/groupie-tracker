@@ -56,19 +56,10 @@ type Details struct {
 	Locations    []string
 	FirstConcert string
 	LastConcert  string
-	SearchQuery  string // Added SearchQuery field
+	SearchQuery  string 
 	NumCountries string
 	
 }
-
-// type Artist struct {
-// 	ID         int      `json:"id"`
-// 	Name       string   `json:"name"`
-// 	Image      string   `json:"image"`
-// 	Members    []string `json:"members"`
-// 	Creation   int      `json:"creationDate"`
-// 	FirstAlbum string   `json:"firstAlbum"`
-// }
 
 const (
 	ArtistURL   = "https://groupietrackers.herokuapp.com/api/artists"
@@ -110,7 +101,7 @@ func generatehomeHandler(w http.ResponseWriter) {
 	tmpl, err := template.ParseFiles("templates/index.html", "templates/header.html", "templates/footer.html")
 	if err != nil {
 		log.Printf("Error parsing templates: %v", err)
-		http.Error(w, "Error 404: Template not found", http.StatusNotFound)
+		http.Error(w, "Error 500: Template not found", http.StatusInternalServerError)
 		return
 	}
 	w.WriteHeader(http.StatusOK)
@@ -130,19 +121,21 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	artistURL := fmt.Sprintf("%s/%s", ArtistURL, idParam)
 	artistResp, err := http.Get(artistURL)
 	if err != nil {
-		http.Error(w, "Error 500: Error fetching artist details", http.StatusInternalServerError)
+		http.Error(w, "Error 500: Error fetching artist details", http.StatusInternalServerError) // only works when API is down
 		return
 	}
 	defer artistResp.Body.Close()
-	if artistResp.StatusCode != http.StatusOK {
-		http.Error(w, "Error 404: Artist not found", http.StatusNotFound)
-		return
-	}
 	var artist Group
 	if err := json.NewDecoder(artistResp.Body).Decode(&artist); err != nil {
 		http.Error(w, "Error 500: Error decoding artist data", http.StatusInternalServerError)
 		return
 	}
+	// if ID is incorrect (artist not found) return 500 error and stop execution 
+	if artist.ID == 0 {
+		http.Error(w, "Error 500: Artist not found", http.StatusInternalServerError)
+		return
+	}
+	
 	// Fetch relations
 	relationsURL := fmt.Sprintf("%s/%s", RelationURL, idParam)
 	relationsResp, err := http.Get(relationsURL)
@@ -151,10 +144,7 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer relationsResp.Body.Close()
-	if relationsResp.StatusCode != http.StatusOK {
-		http.Error(w, "Error 404: Relations not found", http.StatusNotFound)
-		return
-	}
+	
 	var relation Relation
 	if err := json.NewDecoder(relationsResp.Body).Decode(&relation); err != nil {
 		http.Error(w, "Error 500: Error decoding relations data", http.StatusInternalServerError)
@@ -168,10 +158,7 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer locationsResp.Body.Close()
-	if locationsResp.StatusCode != http.StatusOK {
-		http.Error(w, "Error 404: Locations not found", http.StatusNotFound)
-		return
-	}
+	
 	var location Location
 	if err := json.NewDecoder(locationsResp.Body).Decode(&location); err != nil {
 		http.Error(w, "Error 500: Error decoding locations data", http.StatusInternalServerError)
@@ -185,10 +172,7 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer datesResp.Body.Close()
-	if datesResp.StatusCode != http.StatusOK {
-		http.Error(w, "Error 404: Dates not found", http.StatusNotFound)
-		return
-	}
+	
 	var dates Dates
 	if err := json.NewDecoder(datesResp.Body).Decode(&dates); err != nil {
 		http.Error(w, "Error 500: Error decoding dates data", http.StatusInternalServerError)
