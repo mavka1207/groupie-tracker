@@ -21,8 +21,6 @@ element.style {
     flex-direction: column; 
  */
 
-
-
 @media (prefers-color-scheme: dark) {
     /* Base styles */
     body {
@@ -33,14 +31,6 @@ element.style {
 
     }
 }
-
-.artist-thumbnail {
-    width: 50px;
-    height: 50px;
-    border-radius: 5px;
-}
-
-
 
 .container {
     max-width: 1200px;
@@ -54,6 +44,12 @@ element.style {
     align-items: center;
     margin-bottom: 40px;
     gap: 30px;
+}
+
+.artist-thumbnail {
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
 }
 
 .artist-info h1 {
@@ -93,8 +89,6 @@ element.style {
     --bs-btn-disabled-border-color: #f8f9fa;
     --bs-gradient: none;
 }
-
-
 
 .bg-primary {
     --bs-bg-opacity: 1;
@@ -229,8 +223,6 @@ ol, ul {
         width: 150px;
         height: 150px;
     }
-
-   
 }
 
 /* Members-section */
