@@ -53,7 +53,7 @@ type Dates struct {
 type Details struct {
 	Artist       Group
 	Relation     Relation
-	Locations    []string
+	Locations    Location
 	FirstConcert string
 	LastConcert  string
 	SearchQuery  string 
@@ -104,7 +104,7 @@ func generatehomeHandler(w http.ResponseWriter) {
 		http.Error(w, "Error 500: Template not found", http.StatusInternalServerError)
 		return
 	}
-	w.WriteHeader(http.StatusOK)
+	
 	if err := tmpl.Execute(w, data); err != nil {
 		log.Printf("Error executing template: %v", err)
 	}
@@ -193,7 +193,7 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 	data := Details{
 		Artist:       artist,
 		Relation:     relation,
-		Locations:    location.Locations,
+		Locations:    location,
 		FirstConcert: firstConcert,
 		LastConcert:  lastConcert,
 		SearchQuery:  r.URL.Query().Get("q"), // Include the search query
@@ -204,7 +204,7 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Error 404: Template not found", http.StatusNotFound)
 		return
 	}
-	w.WriteHeader(http.StatusOK)
+	
 	if err := tmpl.Execute(w, data); err != nil {
 		log.Printf("Error executing template: %v", err)
 	}
@@ -268,7 +268,7 @@ func searchHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Error 404: Template not found", http.StatusNotFound)
 		return
 	}
-	w.WriteHeader(http.StatusOK)
+	
 	if err := tmpl.Execute(w, data); err != nil {
 		log.Printf("Error executing template: %v", err)
 		http.Error(w, "Error rendering search results", http.StatusInternalServerError)

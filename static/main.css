@@ -1,19 +1,27 @@
 
 element.style {
     min-height: 100vh;
-}
-.flex-column {
+} 
+ .flex-column {
     flex-direction: column !important;
 }
 
 .d-flex {
     display: flex !important;
-}
+} 
 
-body {
-    background: black;
+ body {
+    background-color: black;
     color: white;
-}
+} 
+    /* background-image: url("/static/bg.jpg");
+    background-size:  100vw 100vh;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column; 
+ */
+
+
 
 @media (prefers-color-scheme: dark) {
     /* Base styles */
@@ -22,6 +30,7 @@ body {
         line-height: 1.6;
         margin: 0;
         padding: 0;
+
     }
 }
 
