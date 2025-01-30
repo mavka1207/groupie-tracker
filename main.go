@@ -91,20 +91,18 @@ func generateDetailsHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Error 400: Missing ID parameter", http.StatusBadRequest)
 		return
 	}
-	// Fetch all groups (using FetchGroups)
-	groups, err := FetchGroups()
+	// Fetch artist details
+	artistURL := fmt.Sprintf("%s/%s", ArtistURL, idParam)
+	artistResp, err := http.Get(artistURL)
 	if err != nil {
-		http.Error(w, fmt.Sprintf("Error 500: Error fetching artists: %v", err), http.StatusInternalServerError)
+		http.Error(w, "Error 500: Error fetching artist details", http.StatusInternalServerError) // only works when API is down
 		return
 	}
-
-	// Find the artist with the given ID
+	defer artistResp.Body.Close()
 	var artist Group
-	for _, group := range groups {
-		if fmt.Sprintf("%d", group.ID) == idParam {
-			artist = group
-			break
-		}
+	if err := json.NewDecoder(artistResp.Body).Decode(&artist); err != nil {
+		http.Error(w, "Error 500: Error decoding artist data", http.StatusInternalServerError)
+		return
 	}
 	// Check if artist was found
 	if artist.ID == 0 {
