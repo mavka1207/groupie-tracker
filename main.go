@@ -348,21 +348,21 @@ func findFirstAndLastConcert(dates []string) (string, string, error) {
 }
 
 func main() {
-	http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
-		if strings.HasPrefix(r.URL.Path, "/details") {
-			generateDetailsHandler(w, r)
-		} else if strings.HasPrefix(r.URL.Path, "/search") {
-			searchHandler(w, r)
-		} else if r.URL.Path == "/" {
-			generatehomeHandler(w)
-		} else {
-			defaultHandler(w)
-		}
-	})
-	http.Handle("/static/", http.FileServer(http.Dir(".")))
-	// Start the server
-	fmt.Println("Server is running on http://localhost:8080")
-	if err := http.ListenAndServe(":8080", nil); err != nil {
-		log.Fatal("Error starting server:", err)
-	}
+    http.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+        if r.URL.Path == "/details" {
+            generateDetailsHandler(w, r)
+        } else if r.URL.Path == "/search" {
+            searchHandler(w, r)
+        } else if r.URL.Path == "/" {
+            generatehomeHandler(w)
+        } else {
+            defaultHandler(w)
+        }
+    })
+    http.Handle("/static/", http.FileServer(http.Dir(".")))
+    // Start the server
+    fmt.Println("Server is running on http://localhost:8080")
+    if err := http.ListenAndServe(":8080", nil); err != nil {
+        log.Fatal("Error starting server:", err)
+    }
 }
